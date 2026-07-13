@@ -77,11 +77,14 @@ export default function LivePage() {
     setSecondsLeft(REFRESH_INTERVAL);
   }, []);
 
-  // Initial fetch + 60s auto-refresh
+  // Initial fetch + automatic refresh
   useEffect(() => {
-    fetchAll();
+    const initialFetch = window.setTimeout(fetchAll, 0);
     const interval = setInterval(fetchAll, REFRESH_INTERVAL * 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialFetch);
+      clearInterval(interval);
+    };
   }, [fetchAll]);
 
   // Countdown timer
